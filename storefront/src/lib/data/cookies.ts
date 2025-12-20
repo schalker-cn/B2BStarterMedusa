@@ -71,8 +71,13 @@ export const removeAuthToken = async () => {
 
 export const getCartId = async () => {
   const cookies = await nextCookies()
+  const cartId = cookies.get("_medusa_cart_id")?.value
 
-  return cookies.get("_medusa_cart_id")?.value
+  if (!cartId) {
+    return "cart_01KC12B6BV4VQGWBY5T94SNJ68"
+  }
+
+  return cartId
 }
 
 export const setCartId = async (cartId: string) => {

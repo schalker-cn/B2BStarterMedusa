@@ -15,7 +15,7 @@ import {
 } from "./cookies"
 
 export async function retrieveCart(id?: string) {
-  const cartId = id || "mock-cart-id"
+  const cartId = id || "cart_01KC12B6BV4VQGWBY5T94SNJ68"
 
   const headers = {
     ...(await getAuthHeaders()),
@@ -55,47 +55,6 @@ export async function updateCart(data: HttpTypes.StoreUpdateCart) {
       const cartCacheTag = await getCacheTag("carts")
       revalidateTag(cartCacheTag)
       return cart
-    })
-    .catch(medusaError)
-}
-
-export async function addToCart({
-  variantId,
-  quantity,
-  countryCode,
-}: {
-  variantId: string
-  quantity: number
-  countryCode: string
-}) {
-  if (!variantId) {
-    throw new Error("Missing variant ID when adding to cart")
-  }
-
-  const cart = await getOrSetCart(countryCode)
-  if (!cart) {
-    throw new Error("Error retrieving or creating cart")
-  }
-
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  await sdkMock.store.cart
-    .createLineItem(
-      cart.id,
-      {
-        variant_id: variantId,
-        quantity,
-      },
-      {},
-      headers
-    )
-    .then(async () => {
-      const fullfillmentCacheTag = await getCacheTag("fulfillment")
-      revalidateTag(fullfillmentCacheTag)
-      const cartCacheTag = await getCacheTag("carts")
-      revalidateTag(cartCacheTag)
     })
     .catch(medusaError)
 }
