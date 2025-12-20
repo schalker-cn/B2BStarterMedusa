@@ -20,6 +20,26 @@ if (process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL) {
   MEDUSA_BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
 }
 
+// set image placeholder
+const DUMMY_THUMBNAIL = "https://dummyimage.com/1080x1080/0606fc/0606fc&text=1"
+
+retrieveCartMock.cart = {
+  ...retrieveCartMock.cart,
+  items: retrieveCartMock.cart.items.map((item) => ({
+    ...item,
+    thumbnail: DUMMY_THUMBNAIL,
+  })),
+}
+productListMock.products = productListMock.products.map((product) => ({
+  ...product,
+
+  thumbnail: DUMMY_THUMBNAIL,
+
+  images: product.images.map((image) => ({
+    ...image,
+    url: DUMMY_THUMBNAIL,
+  })),
+}))
 
 export const sdkMock = {
   auth: {

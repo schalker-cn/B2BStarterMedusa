@@ -9,7 +9,7 @@ const Hero = () => {
   return (
     <div className="h-[75vh] w-full border-b border-ui-border-base relative bg-neutral-100">
       <Image
-        src="/hero-image.jpg"
+        src="https://dummyimage.com/1080x1080/0606fc/0606fc&text=1"
         alt="Hero background"
         layout="fill"
         quality={100}

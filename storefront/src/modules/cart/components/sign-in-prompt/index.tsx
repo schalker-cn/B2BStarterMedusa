@@ -11,14 +11,14 @@ const BackgroundImage = () => {
 
   useEffect(() => {
     const img = new window.Image()
-    img.src = "/login-banner-bg.png"
+    img.src = "https://dummyimage.com/1080x1080/0606fc/0606fc&text=1"
     img.onload = () => setImageLoaded(true)
   }, [])
 
   return (
     <div className="relative w-full h-full transition-opacity duration-300">
       <Image
-        src="/login-banner-bg.png"
+        src="https://dummyimage.com/1080x1080/0606fc/0606fc&text=1"
         alt="Login banner background"
         className={clx(
           "absolute inset-0 object-cover object-center w-full h-full transition-opacity duration-300",

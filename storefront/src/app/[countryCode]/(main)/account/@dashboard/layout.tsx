@@ -12,7 +12,7 @@ export default async function AccountPageLayout({
   return (
     <div className="flex flex-col gap-2 p-2">
       <Image
-        src="/account-block.jpg"
+        src="https://dummyimage.com/2000x200/0606fc/0606fc&text=1"
         alt="Login banner background"
         className="object-cover transition-opacity duration-300 w-full h-44"
         width={2000}
