@@ -1,0 +1,7 @@
+{
+    "url": "http://localhost:9000/auth/session",
+    "request": {},
+    "response": {
+        "success": true
+    }
+}

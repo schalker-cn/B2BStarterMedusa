@@ -1,0 +1,26 @@
+{
+    "url":"http://localhost:9000/store/customers",
+    "request": {
+        "email": "test@gmail.com",
+        "first_name": "test",
+        "last_name": "admin",
+        "phone": "1234567890",
+        "company_name": "test company"
+    },
+    "response": {
+        "customer": {
+            "id": "cus_01KBWFGQGF7CY2FKJZBSPGHT2F",
+            "email": "test@gmail.com",
+            "company_name": "test company",
+            "first_name": "test",
+            "last_name": "admin",
+            "phone": "1234567890",
+            "metadata": null,
+            "has_account": true,
+            "deleted_at": null,
+            "created_at": "2025-12-07T13:20:17.935Z",
+            "updated_at": "2025-12-07T13:20:17.935Z",
+            "addresses": []
+        }
+    }
+}

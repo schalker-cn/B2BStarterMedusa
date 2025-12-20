@@ -1,0 +1,10 @@
+{   
+    "url": "http://localhost:9000/auth/customer/emailpass/register",
+    "request": {
+        "email":"test@gmail.com",
+        "password":"supersecret"
+    },
+    "response": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY3Rvcl9pZCI6IiIsImFjdG9yX3R5cGUiOiJjdXN0b21lciIsImF1dGhfaWRlbnRpdHlfaWQiOiJhdXRoaWRfMDFLQldGM1o0VDM3WjJUOUZTMkQyWjFCVDgiLCJhcHBfbWV0YWRhdGEiOnt9LCJpYXQiOjE3NjUxMTMxOTksImV4cCI6MTc2NTE5OTU5OX0.qpoD5_Hwa-agLTrd_mDklKrgfMp8T-wfBQBQWtETOWc"
+    }
+}
