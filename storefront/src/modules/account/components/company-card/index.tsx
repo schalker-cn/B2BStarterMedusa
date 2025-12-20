@@ -1,7 +1,6 @@
 "use client"
 
 import { currencySymbolMap } from "@/lib/constants"
-import { updateCompany } from "@/lib/data/companies"
 import Button from "@/modules/common/components/button"
 import Input from "@/modules/common/components/input"
 import Select from "@/modules/common/components/native-select"
@@ -29,9 +28,7 @@ const CompanyCard = ({
 
   const handleSave = async () => {
     setIsSaving(true)
-    await updateCompany(companyData).catch(() => {
-      toast.error("Error updating company")
-    })
+    console.log("company data saved.")
     setIsSaving(false)
     setIsEditing(false)
 

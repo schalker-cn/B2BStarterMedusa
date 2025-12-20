@@ -1,6 +1,5 @@
 "use client"
 
-import { applyPromotions, submitPromotionForm } from "@/lib/data/cart"
 import { getCartApprovalStatus } from "@/lib/util/get-cart-approval-status"
 import { convertToLocale } from "@/lib/util/money"
 import Trash from "@/modules/common/icons/trash"
@@ -8,8 +7,7 @@ import { B2BCart } from "@/types"
 import { ChevronDownMini, ChevronUpMini } from "@medusajs/icons"
 import { Badge, Heading, Input, Text } from "@medusajs/ui"
 import { usePathname } from "next/navigation"
-import React, { useActionState } from "react"
-import ErrorMessage from "../error-message"
+import React from "react"
 import { SubmitButton } from "../submit-button"
 
 type PromotionCodeProps = {
@@ -30,41 +28,13 @@ const PromotionCode: React.FC<PromotionCodeProps> = ({ cart }) => {
   const isPendingApproval =
     isPendingAdminApproval || isPendingSalesManagerApproval
 
-  const removePromotionCode = async (code: string) => {
-    const validPromotions = promotions.filter(
-      (promotion) => promotion.code !== code
-    )
 
-    await applyPromotions(
-      validPromotions.filter((p) => p.code === undefined).map((p) => p.code!)
-    )
-  }
-
-  const addPromotionCode = async (formData: FormData) => {
-    const code = formData.get("code")
-    if (!code) {
-      return
-    }
-    const input = document.getElementById("promotion-input") as HTMLInputElement
-    const codes = promotions
-      .filter((p) => p.code === undefined)
-      .map((p) => p.code!)
-    codes.push(code.toString())
-
-    await applyPromotions(codes)
-
-    if (input) {
-      input.value = ""
-    }
-  }
-
-  const [message, formAction] = useActionState(submitPromotionForm, null)
 
   return (
     <div className="w-full bg-white flex flex-col">
       <div className="txt-medium">
         {!isCheckout && !isPendingApproval && (
-          <form action={(a) => addPromotionCode(a)} className="w-full mb-5">
+          <form className="w-full mb-5">
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
@@ -94,11 +64,6 @@ const PromotionCode: React.FC<PromotionCodeProps> = ({ cart }) => {
                     Apply
                   </SubmitButton>
                 </div>
-
-                <ErrorMessage
-                  error={message}
-                  data-testid="discount-error-message"
-                />
               </>
             )}
           </form>
@@ -148,13 +113,6 @@ const PromotionCode: React.FC<PromotionCodeProps> = ({ cart }) => {
                     {!promotion.is_automatic && !isCheckout && (
                       <button
                         className="flex items-center"
-                        onClick={() => {
-                          if (!promotion.code) {
-                            return
-                          }
-
-                          removePromotionCode(promotion.code)
-                        }}
                         data-testid="remove-discount-button"
                       >
                         <Trash size={14} />

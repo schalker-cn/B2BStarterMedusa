@@ -1,23 +1,10 @@
 "use client"
 
-import OrderCard from "@/modules/account/components/order-card"
 import Button from "@/modules/common/components/button"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
 
 const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
-  if (orders?.length) {
-    return (
-      <div className="flex flex-col gap-y-2 w-full">
-        {orders.map((o) => (
-          <div key={o.id}>
-            <OrderCard order={o} />
-          </div>
-        ))}
-      </div>
-    )
-  }
-
   return (
     <div
       className="w-full flex flex-col items-center gap-y-4"

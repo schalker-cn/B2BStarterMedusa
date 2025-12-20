@@ -1,11 +1,8 @@
 "use client"
 
-import { createQuote } from "@/lib/data/quotes"
 import { XCircle } from "@medusajs/icons"
-import { toast } from "@medusajs/ui"
 import Button from "@/modules/common/components/button"
 import * as Dialog from "@radix-ui/react-dialog"
-import { useParams, useRouter } from "next/navigation"
 import { useState } from "react"
 
 export const RequestQuoteConfirmation = ({
@@ -13,26 +10,7 @@ export const RequestQuoteConfirmation = ({
 }: {
   children: React.ReactNode
 }) => {
-  const [requesting, setRequesting] = useState(false)
   const [open, setOpen] = useState(false)
-  const { countryCode } = useParams()
-  const router = useRouter()
-
-  const handleCreateQuoteRequest = async () => {
-    setRequesting(true)
-
-    try {
-      const { quote } = await createQuote()
-
-      router.push(`/${countryCode}/account/quotes/details/${quote.id}`)
-    } catch (error) {
-      setRequesting(false)
-      toast.error("Failed to create quote request")
-    }
-
-    setOpen(false)
-    setRequesting(false)
-  }
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -57,12 +35,12 @@ export const RequestQuoteConfirmation = ({
 
           <div className="mt-[25px] flex justify-end gap-x-2">
             <Dialog.Close asChild>
-              <Button variant="secondary" disabled={requesting}>
+              <Button variant="secondary">
                 Cancel
               </Button>
             </Dialog.Close>
 
-            <Button onClick={handleCreateQuoteRequest} isLoading={requesting}>
+            <Button>
               Submit
             </Button>
           </div>

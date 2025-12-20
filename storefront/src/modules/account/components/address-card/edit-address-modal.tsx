@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  deleteCustomerAddress,
   updateCustomerAddress,
 } from "@/lib/data/customer"
 import useToggleState from "@/lib/hooks/use-toggle-state"
@@ -58,12 +57,6 @@ const EditAddress: React.FC<EditAddressProps> = ({
     }
   }, [formState])
 
-  const removeAddress = async () => {
-    setRemoving(true)
-    await deleteCustomerAddress(address.id)
-    setRemoving(false)
-  }
-
   return (
     <>
       <div
@@ -115,7 +108,6 @@ const EditAddress: React.FC<EditAddressProps> = ({
           </button>
           <button
             className="text-small-regular text-ui-fg-base flex items-center gap-x-2"
-            onClick={removeAddress}
             data-testid="address-delete-button"
           >
             {removing ? <Spinner /> : <Trash />}

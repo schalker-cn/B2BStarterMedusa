@@ -1,6 +1,5 @@
 "use client"
 
-import { updateCustomer } from "@/lib/data/customer"
 import Button from "@/modules/common/components/button"
 import Input from "@/modules/common/components/input"
 import { B2BCustomer } from "@/types/global"
@@ -22,9 +21,7 @@ const ProfileCard = ({ customer }: { customer: B2BCustomer }) => {
 
   const handleSave = async () => {
     setIsSaving(true)
-    await updateCustomer(customerData).catch(() => {
-      toast.error("Error updating customer")
-    })
+    console.log("account data saved.")
     setIsSaving(false)
     setIsEditing(false)
 

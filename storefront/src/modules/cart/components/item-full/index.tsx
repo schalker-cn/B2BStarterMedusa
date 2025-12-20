@@ -106,10 +106,10 @@ const ItemFull = ({
             <span className="text-neutral-600 text-[0.6rem]">BRAND</span>
 
             <span className="txt-medium-plus text-neutral-950">
-              {item.product?.title}
+              {item.product_title}
             </span>
             <span className="text-neutral-600 text-xs">
-              {item.variant?.title}
+              {item.variant_title}
             </span>
           </div>
           <div className="flex small:flex-row flex-col gap-2">

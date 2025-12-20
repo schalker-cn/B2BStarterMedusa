@@ -1,4 +1,3 @@
-import OrderCard from "@/modules/account/components/order-card"
 import PreviouslyPurchasedProducts from "@/modules/account/components/previously-purchased"
 import { B2BCustomer } from "@/types/global"
 import { HttpTypes } from "@medusajs/types"
@@ -75,13 +74,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                 className="flex flex-col gap-y-2"
                 data-testid="orders-wrapper"
               >
-                {orders && orders.length > 0 ? (
-                  orders
-                    .slice(0, 5)
-                    .map((order) => <OrderCard order={order} key={order.id} />)
-                ) : (
-                  <span data-testid="no-orders-message">No recent orders</span>
-                )}
+                <span data-testid="no-orders-message">No recent orders</span>
               </div>
             </div>
 
@@ -95,13 +88,9 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                 className="flex flex-col gap-y-2"
                 data-testid="previously-purchased-items-wrapper"
               >
-                {orders && orders.length > 0 ? (
-                  <PreviouslyPurchasedProducts orders={orders} />
-                ) : (
-                  <span data-testid="no-previously-purchased-items-message">
-                    No previously purchased items
-                  </span>
-                )}
+                <span data-testid="no-previously-purchased-items-message">
+                  No previously purchased items
+                </span>
               </div>
             </div>
           </div>

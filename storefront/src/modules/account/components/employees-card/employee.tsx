@@ -1,7 +1,6 @@
 "use client"
 
 import { currencySymbolMap } from "@/lib/constants"
-import { deleteEmployee, updateEmployee } from "@/lib/data/companies"
 import {
   getOrderTotalInSpendWindow,
   getSpendWindow,
@@ -18,49 +17,6 @@ import {
 import { HttpTypes } from "@medusajs/types"
 import { CurrencyInput, Prompt, Text, clx, toast } from "@medusajs/ui"
 import { useState } from "react"
-
-const RemoveEmployeePrompt = ({ employee }: { employee: QueryEmployee }) => {
-  const [isRemoving, setIsRemoving] = useState(false)
-
-  const handleRemove = async () => {
-    setIsRemoving(true)
-    await deleteEmployee(employee.company_id, employee.id).catch(() => {
-      toast.error("Error deleting employee")
-    })
-    setIsRemoving(false)
-
-    toast.success("Employee deleted")
-  }
-
-  return (
-    <Prompt variant="danger">
-      <Prompt.Trigger asChild>
-        <Button variant="transparent">Remove</Button>
-      </Prompt.Trigger>
-      <Prompt.Content>
-        <Prompt.Header>
-          <Prompt.Title>Remove Employee</Prompt.Title>
-          <Prompt.Description>
-            Are you sure you want to remove{" "}
-            <strong>{employee.customer.email}</strong> from your team? They will
-            no longer be able to purchase on behalf of your company.
-          </Prompt.Description>
-        </Prompt.Header>
-        <Prompt.Footer>
-          <Prompt.Cancel className="h-10 rounded-full shadow-borders-base">
-            Cancel
-          </Prompt.Cancel>
-          <Prompt.Action
-            className="h-10 px-4 rounded-full shadow-none"
-            onClick={handleRemove}
-          >
-            Remove
-          </Prompt.Action>
-        </Prompt.Footer>
-      </Prompt.Content>
-    </Prompt>
-  )
-}
 
 const Employee = ({
   employee,
@@ -85,15 +41,8 @@ const Employee = ({
   const isCurrentUser = employee.customer.id === customer?.id
 
   const handleSubmit = async () => {
-    const updateData = {
-      ...employeeData,
-      spending_limit: parseFloat(employeeData.spending_limit),
-    }
-
     setIsSaving(true)
-    await updateEmployee(updateData as StoreUpdateEmployee).catch(() => {
-      toast.error("Error updating employee")
-    })
+    console.log("employee data saved.")
 
     setIsSaving(false)
     setIsEditing(false)
@@ -156,7 +105,6 @@ const Employee = ({
             </>
           ) : (
             <>
-              {!isCurrentUser && <RemoveEmployeePrompt employee={employee} />}
               <Button
                 variant="secondary"
                 onClick={() => setIsEditing((prev) => !prev)}

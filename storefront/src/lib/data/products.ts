@@ -6,6 +6,7 @@ import { getRegion } from "@/lib/data/regions"
 import { sortProducts } from "@/lib/util/sort-products"
 import { SortOptions } from "@/modules/store/components/refinement-list/sort-products"
 import { HttpTypes } from "@medusajs/types"
+import { sdkMock } from "../mockConfig"
 
 export const getProductsById = async ({
   ids,
@@ -22,21 +23,7 @@ export const getProductsById = async ({
     ...(await getCacheOptions("products")),
   }
 
-  return sdk.client
-    .fetch<{ products: HttpTypes.StoreProduct[] }>(`/store/products`, {
-      credentials: "include",
-      method: "GET",
-      query: {
-        id: ids,
-        region_id: regionId,
-        fields:
-          "*variants,*variants.calculated_price,*variants.inventory_quantity",
-      },
-      headers,
-      next,
-      cache: "force-cache",
-    })
-    .then(({ products }) => products)
+  return sdkMock.client.getProductsById({ids: ids, regionId: regionId})
 }
 
 export const getProductByHandle = async (handle: string, regionId: string) => {
@@ -48,21 +35,7 @@ export const getProductByHandle = async (handle: string, regionId: string) => {
     ...(await getCacheOptions("products")),
   }
 
-  return sdk.client
-    .fetch<{ products: HttpTypes.StoreProduct[] }>(`/store/products`, {
-      credentials: "include",
-      method: "GET",
-      query: {
-        handle,
-        region_id: regionId,
-        fields:
-          "*variants.calculated_price,+variants.inventory_quantity,+metadata,+tags",
-      },
-      headers,
-      next,
-      cache: "force-cache",
-    })
-    .then(({ products }) => products[0])
+  return sdkMock.client.getProductByHandle(handle, regionId)
 }
 
 export const listProducts = async ({
@@ -98,36 +71,24 @@ export const listProducts = async ({
     ...(await getCacheOptions("products")),
   }
 
-  return sdk.client
-    .fetch<{ products: HttpTypes.StoreProduct[]; count: number }>(
-      `/store/products`,
-      {
-        credentials: "include",
-        method: "GET",
-        query: {
-          limit,
-          offset,
-          region_id: region.id,
-          fields: "*variants.calculated_price",
-          ...queryParams,
-        },
-        headers,
-        next,
-        cache: "force-cache",
-      }
-    )
-    .then(({ products, count }) => {
-      const nextPage = count > offset + limit ? pageParam + 1 : null
+  const { products, count } = await sdkMock.client.listProducts(
+    limit,
+    offset
+  ) as unknown as {
+    products: HttpTypes.StoreProduct[],
+    count: number,
+  }
 
-      return {
-        response: {
-          products,
-          count,
-        },
-        nextPage: nextPage,
-        queryParams,
-      }
-    })
+  const nextPage = count > offset + limit ? pageParam + 1 : null
+
+  return {
+    response: {
+      products,
+      count,
+    },
+    nextPage,
+    queryParams,
+  }
 }
 
 /**

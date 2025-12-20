@@ -2,7 +2,6 @@
 
 import { useCart } from "@/lib/context/cart-context"
 import { checkSpendingLimit } from "@/lib/util/check-spending-limit"
-import { getCheckoutStep } from "@/lib/util/get-checkout-step"
 import { convertToLocale } from "@/lib/util/money"
 import AppliedPromotions from "@/modules/cart/components/applied-promotions"
 import ApprovalStatusBanner from "@/modules/cart/components/approval-status-banner"
@@ -103,13 +102,6 @@ const CartDrawer = ({
     close()
   }, [pathname])
 
-  const checkoutStep = cart ? getCheckoutStep(cart) : undefined
-  const checkoutPath = customer
-    ? checkoutStep
-      ? `/checkout?step=${checkoutStep}`
-      : "/checkout"
-    : "/account"
-
   return (
     <>
       {isOpen && (
@@ -194,7 +186,6 @@ const CartDrawer = ({
                         View Cart
                       </Button>
                     </LocalizedClientLink>
-                    <LocalizedClientLink href={checkoutPath}>
                       <Button
                         className="w-full"
                         size="large"
@@ -207,7 +198,6 @@ const CartDrawer = ({
                             : "Secure Checkout"
                           : "Log in to checkout"}
                       </Button>
-                    </LocalizedClientLink>
                     {spendLimitExceeded && (
                       <div className="flex items-center gap-x-2 bg-neutral-100 p-3 rounded-md shadow-borders-base">
                         <ExclamationCircle className="text-orange-500 w-fit overflow-visible" />

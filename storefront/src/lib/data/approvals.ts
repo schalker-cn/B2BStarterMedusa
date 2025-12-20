@@ -25,71 +25,13 @@ type ListApprovalsParams = {
   order?: string
 }
 
-export const listApprovals = async ({
-  status,
-  type,
-  offset = 0,
-  limit = 100,
-  order = "-updated_at",
-}: ListApprovalsParams = {}) => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const next = {
-    ...(await getCacheOptions("approvals")),
-  }
-
-  const result = await sdk.client.fetch<StoreApprovalsResponse>(
-    `/store/approvals`,
-    {
-      query: {
-        status,
-        type,
-        offset,
-        limit,
-        order,
-      },
-      method: "GET",
-      headers,
-      next,
-      credentials: "include",
-      cache: "force-cache",
-    }
-  )
-
-  return result
-}
-
 export const retrieveApproval = async (approvalId: string) => {}
 
 export const updateApproval = async (
   approvalId: string,
   status: ApprovalStatusType
 ) => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const { approval } = await sdk.client.fetch<StoreApprovalResponse>(
-    `/store/approvals/${approvalId}`,
-    {
-      method: "POST",
-      headers,
-      body: {
-        status,
-      },
-      credentials: "include",
-    }
-  )
-
-  const cacheTag = await getCacheTag("approvals")
-  revalidateTag(cacheTag)
-
-  const cartTag = await getCacheTag("carts")
-  revalidateTag(cartTag)
-
-  return approval
+  console.log("order status changed:", approvalId, status)
 }
 
 export const startApprovalFlow = async (approvalId: string, cartId: string) => {

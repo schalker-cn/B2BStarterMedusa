@@ -5,6 +5,7 @@ import { getRegion, listRegions } from "@/lib/data/regions"
 import ProductTemplate from "@/modules/products/templates"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { sdkMock } from "@/lib/mockConfig"
 
 export const dynamicParams = true
 
@@ -22,7 +23,7 @@ export async function generateStaticParams() {
       return []
     }
 
-    const { products } = await sdk.store.product.list(
+    const { products } = await sdkMock.store.product.list(
       { fields: "handle" },
       { next: { tags: ["products"] }, ...(await getAuthHeaders()) }
     )

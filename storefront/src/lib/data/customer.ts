@@ -18,6 +18,7 @@ import {
   removeCartId,
   setAuthToken,
 } from "./cookies"
+import { sdkMock } from "../mockConfig"
 
 export const retrieveCustomer = async (): Promise<B2BCustomer | null> => {
   const authHeaders = await getAuthHeaders()
@@ -32,34 +33,7 @@ export const retrieveCustomer = async (): Promise<B2BCustomer | null> => {
     ...(await getCacheOptions("customers")),
   }
 
-  return await sdk.client
-    .fetch<{ customer: B2BCustomer }>(`/store/customers/me`, {
-      method: "GET",
-      query: {
-        fields: "*employee, *orders",
-      },
-      headers,
-      next,
-      cache: "force-cache",
-    })
-    .then(({ customer }) => customer as B2BCustomer)
-    .catch(() => null)
-}
-
-export const updateCustomer = async (body: HttpTypes.StoreUpdateCustomer) => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const updateRes = await sdk.store.customer
-    .update(body, {}, headers)
-    .then(({ customer }) => customer)
-    .catch(medusaError)
-
-  const cacheTag = await getCacheTag("customers")
-  revalidateTag(cacheTag)
-
-  return updateRes
+  return await sdkMock.client.retrieveCustomer(headers) as unknown as B2BCustomer
 }
 
 export async function signup(_currentState: unknown, formData: FormData) {
@@ -73,20 +47,20 @@ export async function signup(_currentState: unknown, formData: FormData) {
   }
 
   try {
-    const token = await sdk.auth.register("customer", "emailpass", {
+    const token = await sdkMock.auth.register("customer", "emailpass", {
       email: customerForm.email,
       password: password,
     })
 
     const customHeaders = { authorization: `Bearer ${token}` }
 
-    const { customer: createdCustomer } = await sdk.store.customer.create(
+    const { customer: createdCustomer } = await sdkMock.store.customer.create(
       customerForm,
       {},
       customHeaders
     )
 
-    const loginToken = await sdk.auth.login("customer", "emailpass", {
+    const loginToken = await sdkMock.auth.login("customer", "emailpass", {
       email: customerForm.email,
       password,
     })
@@ -137,7 +111,7 @@ export async function login(_currentState: unknown, formData: FormData) {
   const password = formData.get("password") as string
 
   try {
-    await sdk.auth
+    await sdkMock.auth
       .login("customer", "emailpass", { email, password })
       .then(async (token) => {
         track("customer_logged_in")
@@ -179,7 +153,7 @@ export async function login(_currentState: unknown, formData: FormData) {
 }
 
 export async function signout(countryCode: string, customerId: string) {
-  await sdk.auth.logout()
+  await sdkMock.auth.logout()
   removeAuthToken()
   track("customer_logged_out")
 
@@ -209,100 +183,29 @@ export async function transferCart() {
     return
   }
 
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
+  // no need to transfer cart as using mock
 
-  await sdk.store.cart.transferCart(cartId, {}, headers)
+  // const headers = {
+  //   ...(await getAuthHeaders()),
+  // }
 
-  const cartCacheTag = await getCacheTag("carts")
+  // await sdk.store.cart.transferCart(cartId, {}, headers)
 
-  revalidateTag(cartCacheTag)
+  // const cartCacheTag = await getCacheTag("carts")
+
+  // revalidateTag(cartCacheTag)
 }
 
 export const addCustomerAddress = async (
   _currentState: unknown,
   formData: FormData
 ): Promise<any> => {
-  const address = {
-    first_name: formData.get("first_name") as string,
-    last_name: formData.get("last_name") as string,
-    company: formData.get("company") as string,
-    address_1: formData.get("address_1") as string,
-    address_2: formData.get("address_2") as string,
-    city: formData.get("city") as string,
-    postal_code: formData.get("postal_code") as string,
-    province: formData.get("province") as string,
-    country_code: formData.get("country_code") as string,
-    phone: formData.get("phone") as string,
-  }
-
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  return sdk.store.customer
-    .createAddress(address, {}, headers)
-    .then(async () => {
-      const cacheTag = await getCacheTag("customers")
-      revalidateTag(cacheTag)
-      return { success: true, error: null }
-    })
-    .catch((err) => {
-      return { success: false, error: err.toString() }
-    })
-}
-
-export const deleteCustomerAddress = async (
-  addressId: string
-): Promise<void> => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  await sdk.store.customer
-    .deleteAddress(addressId, headers)
-    .then(async () => {
-      const cacheTag = await getCacheTag("customers")
-      revalidateTag(cacheTag)
-      return { success: true, error: null }
-    })
-    .catch((err) => {
-      return { success: false, error: err.toString() }
-    })
+  return { success: true, error: null }
 }
 
 export const updateCustomerAddress = async (
   currentState: Record<string, unknown>,
   formData: FormData
 ): Promise<any> => {
-  const addressId = currentState.addressId as string
-
-  const address = {
-    first_name: formData.get("first_name") as string,
-    last_name: formData.get("last_name") as string,
-    company: formData.get("company") as string,
-    address_1: formData.get("address_1") as string,
-    address_2: formData.get("address_2") as string,
-    city: formData.get("city") as string,
-    postal_code: formData.get("postal_code") as string,
-    province: formData.get("province") as string,
-    country_code: formData.get("country_code") as string,
-    phone: formData.get("phone") as string,
-  }
-
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  return sdk.store.customer
-    .updateAddress(addressId, address, {}, headers)
-    .then(async () => {
-      const cacheTag = await getCacheTag("customers")
-      revalidateTag(cacheTag)
-      return { success: true, error: null }
-    })
-    .catch((err) => {
-      return { success: false, error: err.toString() }
-    })
+  return { success: true, error: null }
 }
