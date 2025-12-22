@@ -1,17 +1,12 @@
 "use client"
 
 import { currencySymbolMap } from "@/lib/constants"
-import {
-  getOrderTotalInSpendWindow,
-  getSpendWindow,
-} from "@/lib/util/check-spending-limit"
 import Button from "@/modules/common/components/button"
 import NativeSelect from "@/modules/common/components/native-select"
 import {
   B2BCustomer,
   QueryCompany,
   QueryEmployee,
-  StoreUpdateEmployee,
 } from "@/types"
 import { HttpTypes } from "@medusajs/types"
 import { CurrencyInput, Prompt, Text, clx, toast } from "@medusajs/ui"

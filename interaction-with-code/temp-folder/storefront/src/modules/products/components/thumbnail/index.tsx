@@ -2,8 +2,6 @@ import { clx } from "@medusajs/ui"
 import Image from "next/image"
 import React from "react"
 
-import PlaceholderImage from "@/modules/common/icons/placeholder-image"
-
 type ThumbnailProps = {
   thumbnail?: string | null
   // TODO: Fix image typings
@@ -51,9 +49,9 @@ const ImageOrPlaceholder = ({
 }: Pick<ThumbnailProps, "size" | "type"> & {
   image?: string
 }) => {
-  return image ? (
+  return (    
     <Image
-      src={image}
+      src={image? image : "dummy image"}
       alt="Thumbnail"
       className={clx("absolute inset-0 object-contain", {
         "p-4": type === "full",
@@ -63,12 +61,7 @@ const ImageOrPlaceholder = ({
       quality={50}
       sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
       fill
-    />
-  ) : (
-    <div className="w-full h-full absolute inset-0 flex items-center justify-center">
-      <PlaceholderImage size={size === "small" ? 16 : 24} />
-    </div>
-  )
+    />)
 }
 
 export default Thumbnail
