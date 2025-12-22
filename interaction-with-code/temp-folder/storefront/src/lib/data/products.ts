@@ -1,7 +1,5 @@
 "use server"
 
-import { sdk } from "@/lib/config"
-import { getAuthHeaders, getCacheOptions } from "@/lib/data/cookies"
 import { getRegion } from "@/lib/data/regions"
 import { sortProducts } from "@/lib/util/sort-products"
 import { SortOptions } from "@/modules/store/components/refinement-list/sort-products"
@@ -15,25 +13,11 @@ export const getProductsById = async ({
   ids: string[]
   regionId: string
 }) => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const next = {
-    ...(await getCacheOptions("products")),
-  }
 
   return sdkMock.client.getProductsById({ids: ids, regionId: regionId})
 }
 
 export const getProductByHandle = async (handle: string, regionId: string) => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const next = {
-    ...(await getCacheOptions("products")),
-  }
 
   return sdkMock.client.getProductByHandle(handle, regionId)
 }
@@ -61,14 +45,6 @@ export const listProducts = async ({
       response: { products: [], count: 0 },
       nextPage: null,
     }
-  }
-
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const next = {
-    ...(await getCacheOptions("products")),
   }
 
   const { products, count } = await sdkMock.client.listProducts(

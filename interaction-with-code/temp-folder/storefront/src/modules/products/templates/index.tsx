@@ -4,7 +4,6 @@ import ProductActions from "@/modules/products/components/product-actions"
 import ProductTabs from "@/modules/products/components/product-tabs"
 import RelatedProducts from "@/modules/products/components/related-products"
 import ProductInfo from "@/modules/products/templates/product-info"
-import SkeletonRelatedProducts from "@/modules/skeletons/templates/skeleton-related-products"
 import { notFound } from "next/navigation"
 import React, { Suspense } from "react"
 import ProductActionsWrapper from "./product-actions-wrapper"
@@ -49,7 +48,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         className="content-container"
         data-testid="related-products-container"
       >
-        <Suspense fallback={<SkeletonRelatedProducts />}>
+        <Suspense fallback={null}>
           <RelatedProducts product={product} countryCode={countryCode} />
         </Suspense>
       </div>

@@ -1,16 +1,13 @@
 "use server"
 
-import { sdk } from "@/lib/config"
 import { sdkMock } from "@/lib/mockConfig"
 import medusaError from "@/lib/util/medusa-error"
 import { HttpTypes } from "@medusajs/types"
 import { revalidateTag } from "next/cache"
 import {
   getAuthHeaders,
-  getCacheOptions,
   getCacheTag,
   getCartId,
-  removeCartId,
   setCartId,
 } from "./cookies"
 

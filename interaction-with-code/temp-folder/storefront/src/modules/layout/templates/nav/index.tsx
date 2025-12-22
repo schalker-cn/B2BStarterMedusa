@@ -7,10 +7,6 @@ import FilePlus from "@/modules/common/icons/file-plus"
 import LogoIcon from "@/modules/common/icons/logo"
 import { MegaMenuWrapper } from "@/modules/layout/components/mega-menu"
 import { RequestQuoteConfirmation } from "@/modules/quotes/components/request-quote-confirmation"
-import { RequestQuotePrompt } from "@/modules/quotes/components/request-quote-prompt"
-import SkeletonAccountButton from "@/modules/skeletons/components/skeleton-account-button"
-import SkeletonCartButton from "@/modules/skeletons/components/skeleton-cart-button"
-import SkeletonMegaMenu from "@/modules/skeletons/components/skeleton-mega-menu"
 import { Suspense } from "react"
 
 export async function NavigationHeader() {
@@ -35,7 +31,7 @@ export async function NavigationHeader() {
             <nav>
               <ul className="space-x-4 hidden small:flex">
                 <li>
-                  <Suspense fallback={<SkeletonMegaMenu />}>
+                  <Suspense fallback={null}>
                     <MegaMenuWrapper />
                   </Suspense>
                 </li>
@@ -55,7 +51,6 @@ export async function NavigationHeader() {
 
             <div className="h-4 w-px bg-neutral-300" />
 
-            {customer && cart?.items && cart.items.length > 0 ? (
               <RequestQuoteConfirmation>
                 <button
                   className="flex gap-1.5 items-center rounded-2xl bg-none shadow-none border-none hover:bg-neutral-100 px-2 py-1"
@@ -65,20 +60,12 @@ export async function NavigationHeader() {
                   <span className="hidden small:inline-block">Quote</span>
                 </button>
               </RequestQuoteConfirmation>
-            ) : (
-              <RequestQuotePrompt>
-                <button className="flex gap-1.5 items-center rounded-2xl bg-none shadow-none border-none hover:bg-neutral-100 px-2 py-1">
-                  <FilePlus />
-                  <span className="hidden small:inline-block">Quote</span>
-                </button>
-              </RequestQuotePrompt>
-            )}
 
-            <Suspense fallback={<SkeletonAccountButton />}>
+            <Suspense fallback={null}>
               <AccountButton customer={customer} />
             </Suspense>
 
-            <Suspense fallback={<SkeletonCartButton />}>
+            <Suspense fallback={null}>
               <CartButton />
             </Suspense>
           </div>

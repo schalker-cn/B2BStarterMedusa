@@ -8,7 +8,7 @@ export default async function AccountButton({
   customer: B2BCustomer | null
 }) {
   return (
-    <LocalizedClientLink className="hover:text-ui-fg-base" href="/account">
+    <LocalizedClientLink className="hover:text-ui-fg-base" href="/account/company">
       <button className="flex gap-1.5 items-center rounded-2xl bg-none shadow-none border-none hover:bg-neutral-100 px-2 py-1">
         <User />
         <span className="hidden small:inline-block">

@@ -1,6 +1,5 @@
 "use server"
 
-import { sdk } from "@/lib/config"
 import { HttpTypes, StoreRegion } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
 import { sdkMock } from "../mockConfig"

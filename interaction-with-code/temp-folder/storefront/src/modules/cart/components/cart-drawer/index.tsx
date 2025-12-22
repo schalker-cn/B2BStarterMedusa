@@ -4,12 +4,10 @@ import { useCart } from "@/lib/context/cart-context"
 import { checkSpendingLimit } from "@/lib/util/check-spending-limit"
 import { convertToLocale } from "@/lib/util/money"
 import AppliedPromotions from "@/modules/cart/components/applied-promotions"
-import ApprovalStatusBanner from "@/modules/cart/components/approval-status-banner"
 import ItemsTemplate from "@/modules/cart/templates/items"
 import Button from "@/modules/common/components/button"
 import LocalizedClientLink from "@/modules/common/components/localized-client-link"
 import ShoppingBag from "@/modules/common/icons/shopping-bag"
-import FreeShippingPriceNudge from "@/modules/shipping/components/free-shipping-price-nudge"
 import { B2BCustomer } from "@/types"
 import { StoreFreeShippingPrice } from "@/types/shipping-option/http"
 import { ExclamationCircle, LockClosedSolidMini } from "@medusajs/icons"
@@ -141,11 +139,6 @@ const CartDrawer = ({
                 : "Your cart is empty"}
             </Drawer.Title>
           </Drawer.Header>
-          {cart?.approvals && cart.approvals.length > 0 && (
-            <div className="p-4">
-              <ApprovalStatusBanner cart={cart} />
-            </div>
-          )}
           {promotions.length > 0 && (
             <div className="p-4">
               <AppliedPromotions promotions={promotions} />
@@ -160,13 +153,6 @@ const CartDrawer = ({
                   showTotal={false}
                 />
                 <div className="flex flex-col gap-y-3 w-full p-4">
-                  {cart && freeShippingPrices && (
-                    <FreeShippingPriceNudge
-                      variant="inline"
-                      cart={cart}
-                      freeShippingPrices={freeShippingPrices}
-                    />
-                  )}
                   <div className="flex justify-between">
                     <Text>Subtotal</Text>
                     <Text>

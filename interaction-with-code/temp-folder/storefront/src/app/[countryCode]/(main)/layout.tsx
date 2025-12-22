@@ -1,10 +1,8 @@
 import { retrieveCart } from "@/lib/data/cart"
 import { retrieveCustomer } from "@/lib/data/customer"
 import { getBaseURL } from "@/lib/util/env"
-import CartMismatchBanner from "@/modules/layout/components/cart-mismatch-banner"
 import Footer from "@/modules/layout/templates/footer"
 import { NavigationHeader } from "@/modules/layout/templates/nav"
-import FreeShippingPriceNudge from "@/modules/shipping/components/free-shipping-price-nudge"
 import { StoreFreeShippingPrice } from "@/types/shipping-option/http"
 import { ArrowUpRightMini, ExclamationCircleSolid } from "@medusajs/icons"
 import { Metadata } from "next"
@@ -39,21 +37,10 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {customer && cart && (
-        <CartMismatchBanner customer={customer} cart={cart} />
-      )}
-
       {props.children}
 
       <Footer />
 
-      {cart && freeShippingPrices && (
-        <FreeShippingPriceNudge
-          variant="popup"
-          cart={cart}
-          freeShippingPrices={freeShippingPrices}
-        />
-      )}
     </>
   )
 }

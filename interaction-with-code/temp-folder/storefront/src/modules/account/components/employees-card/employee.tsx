@@ -5,7 +5,6 @@ import {
   getOrderTotalInSpendWindow,
   getSpendWindow,
 } from "@/lib/util/check-spending-limit"
-import { formatAmount } from "@/modules/common/components/amount-cell"
 import Button from "@/modules/common/components/button"
 import NativeSelect from "@/modules/common/components/native-select"
 import {
@@ -50,9 +49,6 @@ const Employee = ({
     toast.success("Employee updated")
   }
 
-  const spent = getOrderTotalInSpendWindow(orders, getSpendWindow(company)) || 0
-  const amountSpent = formatAmount(spent, company.currency_code!)
-
   return (
     <div className="flex flex-col">
       <div className="flex justify-between p-4 border-b border-neutral-200">
@@ -75,13 +71,6 @@ const Employee = ({
             <Text className=" text-neutral-500">{employee.customer.phone}</Text>
             <Text className=" text-neutral-500 hidden small:block">
               {" • "}
-            </Text>
-            <Text className=" text-neutral-500">
-              {amountSpent} /{" "}
-              {employee.spending_limit > 0
-                ? formatAmount(employee.spending_limit, company.currency_code!)
-                : "No limit"}{" "}
-              spent
             </Text>
           </div>
         </div>

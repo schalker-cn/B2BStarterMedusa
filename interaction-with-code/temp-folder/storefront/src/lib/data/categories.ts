@@ -1,6 +1,5 @@
 "use server"
 
-import { sdk } from "@/lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { sdkMock } from "../mockConfig"
 
@@ -13,11 +12,4 @@ export const listCategories = async (
     limit,
     ...query,
   })
-}
-
-export const getCategoryByHandle = async (
-  categoryHandle: string[]
-): Promise<HttpTypes.StoreProductCategory> => {
-
-  return sdkMock.client.getCategoryByHandle(categoryHandle)
 }

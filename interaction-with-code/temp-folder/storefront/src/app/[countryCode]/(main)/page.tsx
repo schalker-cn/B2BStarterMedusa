@@ -1,7 +1,6 @@
 import { listRegions } from "@/lib/data/regions"
 import FeaturedProducts from "@/modules/home/components/featured-products"
 import Hero from "@/modules/home/components/hero"
-import SkeletonFeaturedProducts from "@/modules/skeletons/templates/skeleton-featured-products"
 import { Metadata } from "next"
 import { Suspense } from "react"
 
@@ -34,7 +33,7 @@ export default async function Home(props: {
   return (
     <div className="flex flex-col gap-y-2 m-2">
       <Hero />
-      <Suspense fallback={<SkeletonFeaturedProducts />}>
+      <Suspense fallback={null}>
         <FeaturedProducts countryCode={countryCode} />
       </Suspense>
     </div>

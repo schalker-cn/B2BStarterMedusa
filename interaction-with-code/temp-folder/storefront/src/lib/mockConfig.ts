@@ -1,8 +1,4 @@
-import loginMock from "@/mocks/auth/LOGIN_MOCK.json";
-import registerMock from "@/mocks/auth/REGISTER_MOCK.json"
-import createCustomerMock from "@/mocks/store/CREATE_CUSTOMER_MOCK.json"
 import createCompanyMock from "@/mocks/company/CREATE_COMPANY_MOCK.json"
-import createEmployeeMock from "@/mocks/company/CREATE_EMPLOYEE_MOCK.json"
 import customerDetailMock from "@/mocks/store/CUSTOMER_DETAIL_MOCK.json"
 import productListMock from "@/mocks/store/PRODUCT_LIST_MOCK.json"
 import retrieveCartMock from "@/mocks/cart/RETRIEVE_CART_MOCK.json"
@@ -42,48 +38,7 @@ productListMock.products = productListMock.products.map((product) => ({
 }))
 
 export const sdkMock = {
-  auth: {
-    login: async (actor: string, method: string, payload: any) => {
-      console.log("[MOCK SDK] auth.login called")
-      console.log("actor:", actor)
-      console.log("method:", method)
-      console.log("payload:", payload)
-
-      await new Promise((resolve) => setTimeout(resolve, 100))
-      return loginMock.response.token
-    },    
-    
-    register: async (actor: string, method: string, payload: any) => {
-      console.log("[MOCK SDK] auth.register called")
-      console.log("actor:", actor)
-      console.log("method:", method)
-      console.log("payload:", payload)
-
-      await new Promise((resolve) => setTimeout(resolve, 100))
-
-      return registerMock.response.token
-    },
-
-    logout: async () => {
-      console.log("[MOCK SDK] auth.logout called")
-
-      await new Promise((resolve) => setTimeout(resolve, 100))
-      return { success: true }
-    },
-  },
-
   store: {
-    customer: {
-        create: async (body: any, _options = {}, _headers = {}) => {
-        console.log("[MOCK SDK] store.customer.create called")
-        console.log("body:", body)
-
-        await new Promise((resolve) => setTimeout(resolve, 100))
-            return {
-                customer: createCustomerMock.response.customer,
-            }
-        },
-    },
     product: {
       list: async (query: any = {}, _headers: any = {}) => {
         console.log("[MOCK SDK] store.product.list called")
@@ -335,34 +290,10 @@ export const sdkMock = {
   },
 
   client: {
-    // -> storefront/src/lib/data/companies.ts/createCompany function
-    createCompany: async (body: any, headers: any = {}) => {
-        console.log("[MOCK SDK] client.fetch.createCompany called")
-        console.log("body:", body)
-        console.log("headers:", headers)
-
-        await new Promise((resolve) => setTimeout(resolve, 100))
-        return createCompanyMock.response.companies
-    },
 
     // -> storefront/src/lib/data/companies.ts/retrieveCompany function
     retrieveCompany: async (companyId: string) => {
       return createCompanyMock.response.companies[0]
-    },
-
-    // -> storefront/src/lib/data/companies.ts/createEmployee function
-    createEmployee: async (
-        companyId: string,
-        body: any,
-        headers: any = {}
-      ) => {
-        console.log("[MOCK SDK] client.fetch.createEmployee called")
-        console.log("companyId:", companyId)
-        console.log("body:", body)
-        console.log("headers:", headers)
-
-        await new Promise((resolve) => setTimeout(resolve, 100))
-        return createEmployeeMock.response
     },
 
     // -> storefront/src/lib/data/customer.ts/retrieveCustomer function
@@ -397,28 +328,6 @@ export const sdkMock = {
       return categoryMock.product_categories.slice(0, limit) as unknown as StoreProductCategory[]
     },
 
-    // ->storefront/src/lib/data/categories.ts/getCategoryByHandle function
-    getCategoryByHandle: async (categoryHandle: string[]) => {
-      console.log("[MOCK SDK] client.getCategoryByHandle called")
-      console.log("categoryHandle:", categoryHandle)
-
-      await new Promise((resolve) => setTimeout(resolve, 100))
-
-      // only fetch first handle
-      const handle = categoryHandle?.[0]
-
-      if (!handle) {
-        throw new Error(`[MOCK SDK] no handle fetched`)
-      }
-      const category = categoryMock.product_categories.find(
-        (cat: any) => cat.handle === handle
-      )
-      if (!category) {
-        throw new Error(`[MOCK SDK] Category not found for handle: ${handle}`)
-      }
-      return category as unknown as StoreProductCategory
-    },
-
     // storefront/src/lib/data/collections.ts/listCollections function
     listCollections: async (queryParams: Record<string, string> = {}) => {
       console.log("[MOCK SDK] client.listCollections called")
@@ -438,26 +347,6 @@ export const sdkMock = {
         collections,
         count: collections.length,
       }
-    },
-
-    // storefront/src/lib/data/collections.ts/getCollectionByHandle function
-    getCollectionByHandle: async (handle: string) => {
-      console.log("[MOCK SDK] client.getCollectionByHandle called")
-      console.log("handle:", handle)
-
-      await new Promise((resolve) => setTimeout(resolve, 100))
-
-      const collection = collectionMock.collections.find(
-        (col: any) => col.handle === handle
-      )
-
-      if (!collection) {
-        throw new Error(
-          `[MOCK SDK] Collection not found for handle: ${handle}`
-        )
-      }
-
-      return collection
     },
 
     // storefront/src/lib/data/products.ts/getProductsById function
